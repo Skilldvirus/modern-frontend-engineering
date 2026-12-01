@@ -1,0 +1,15 @@
+<div>
+    <h2>Defer Component</h2>
+    <p>This is a simple defer component.</p>
+
+    @defer {
+        <app-signal></app-signal>
+    } @placeholder {
+        <p>Loading Signal Component...</p>
+    } @loading {
+        <p>Loading Signal Component...</p>
+    }
+    @error {
+        <p>Error loading Signal Component.</p>
+    }
+</div>

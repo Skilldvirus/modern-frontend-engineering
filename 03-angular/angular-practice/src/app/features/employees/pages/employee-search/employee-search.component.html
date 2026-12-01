@@ -1,0 +1,22 @@
+<h2>Employee Search</h2>
+
+<label for="employee-search">Search by employee name</label>
+<input
+  id="employee-search"
+  type="text"
+  [formControl]="searchControl"
+  placeholder="Search Employee Name"
+>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="errorMessage" role="alert">{{ errorMessage }}</div>
+
+<ul>
+  <li *ngFor="let employee of employees">
+    {{ employee.name }} - {{ employee.department }}
+  </li>
+</ul>
+
+<div *ngIf="!loading && !errorMessage && searchControl.value.trim() && employees.length === 0">
+  No employees found.
+</div>

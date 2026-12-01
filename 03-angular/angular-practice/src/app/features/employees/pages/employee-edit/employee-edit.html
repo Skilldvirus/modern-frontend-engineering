@@ -1,0 +1,18 @@
+<h2>Edit Employee</h2>
+
+<form [formGroup]="employeeForm">
+  <label for="employee-name">Employee Name</label>
+  <input id="employee-name" formControlName="name">
+
+  <label for="employee-email">Email</label>
+  <input id="employee-email" type="email" formControlName="email">
+
+  <p>Form dirty: {{ employeeForm.dirty }}</p>
+
+  <p *ngIf="saveError" role="alert">{{ saveError }}</p>
+
+  <button type="button" (click)="save()" [disabled]="saving">
+    {{ saving ? 'Saving...' : 'Save' }}
+  </button>
+  <button type="button" (click)="goBack()">Back to employees</button>
+</form>
