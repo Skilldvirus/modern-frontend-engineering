@@ -1,0 +1,19 @@
+<main>
+  <h1>Employee Details</h1>
+
+  <p *ngIf="loading">Loading employee...</p>
+  <p *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <section *ngIf="employee as currentEmployee">
+    <h2>{{ currentEmployee.name }}</h2>
+    <dl>
+      <dt>Email</dt>
+      <dd>{{ currentEmployee.email }}</dd>
+      <dt>Department</dt>
+      <dd>{{ currentEmployee.department }}</dd>
+    </dl>
+    <a [routerLink]="['/employees', currentEmployee.id, 'edit']">Edit employee</a>
+  </section>
+
+  <a routerLink="/employees">Back to employees</a>
+</main>

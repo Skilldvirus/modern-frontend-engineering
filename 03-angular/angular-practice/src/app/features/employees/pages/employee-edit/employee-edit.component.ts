@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -10,11 +10,12 @@ import { finalize } from 'rxjs';
   selector: 'app-employee-edit',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './employee-edit.html',
-  styleUrl: './employee-edit.css'
+  templateUrl: './employee-edit.component.html',
+  styleUrl: './employee-edit.component.css'
 })
 export class EmployeeEditComponent {
   private fb = inject(FormBuilder);
+  private changeDetectorRef = inject(ChangeDetectorRef);
   private router = inject(Router);
   saving = false;
   private employeeService = inject(EmployeeService);
@@ -47,7 +48,7 @@ export class EmployeeEditComponent {
     if (this.employeeForm.invalid || this.saving) return;
 
     this.saving = true;
-    this.saveError = ''; 
+    this.saveError = '';
 
 
     this.employeeService.updateEmployee(this.employeeForm.getRawValue()).pipe(
@@ -63,6 +64,7 @@ export class EmployeeEditComponent {
       error: (err) => {
         console.error('Error saving employee:', err);
         this.saveError = 'Failed to save employee. Please try again.';
+        this.changeDetectorRef.markForCheck();
       }
     }
     )

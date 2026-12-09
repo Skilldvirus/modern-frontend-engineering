@@ -1,0 +1,14 @@
+header {
+  border-bottom: 1px solid #d1d5db;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+a.active {
+  font-weight: 700;
+}

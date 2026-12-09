@@ -1,0 +1,16 @@
+<main>
+  <h1>Employees</h1>
+  <p>Browse employee records or open an employee to see more details.</p>
+  <a routerLink="/employees/search">Search employees</a>
+
+  <p *ngIf="loading">Loading employees...</p>
+  <p *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <ul *ngIf="!loading && !errorMessage">
+    <li *ngFor="let employee of employees">
+      <a [routerLink]="['/employees', employee.id]">{{ employee.name }}</a>
+      <span> — {{ employee.department }} </span>
+      <a [routerLink]="['/employees', employee.id, 'edit']">Edit</a>
+    </li>
+  </ul>
+</main>

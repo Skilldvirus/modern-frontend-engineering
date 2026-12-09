@@ -9,7 +9,18 @@ npm install
 npm start
 ```
 
-Open [http://localhost:4200](http://localhost:4200). Search for an employee to try the DummyJSON-backed search.
+Open [http://localhost:4200](http://localhost:4200) to browse the employee pages.
+
+## Employee routes
+
+| Route | Page |
+| --- | --- |
+| `/employees` | Employee list |
+| `/employees/search` | Employee search |
+| `/employees/:id` | Employee details |
+| `/employees/:id/edit` | Employee edit form |
+
+Employee list, details, and edit pages are standalone components lazy-loaded by the router. There is one employee edit route, protected by the unsaved-changes guard.
 
 ## Examples
 
@@ -29,7 +40,12 @@ src/app/
 ├── features/
 │   ├── employees/
 │   │   ├── data-access/
+│   │   ├── layout/
 │   │   └── pages/
+│   │       ├── employee-details/
+│   │       ├── employee-edit/
+│   │       ├── employee-list/
+│   │       └── employee-search/
 │   ├── rxjs-practice/
 │   ├── signals/
 │   └── user-management/

@@ -14,5 +14,11 @@
   <button type="button" (click)="save()" [disabled]="saving">
     {{ saving ? 'Saving...' : 'Save' }}
   </button>
+  @if (saveError) {
+    <button type="button" [disabled]="saving" (click)="save()">Retry</button>  
+  }
+  @if (saving) {
+  <p>Saving employee details...</p>
+}
   <button type="button" (click)="goBack()">Back to employees</button>
 </form>

@@ -1,40 +1,48 @@
-# Modern Frontend Engineering
+# Career Switch: 90 Days
 
-A portfolio of frontend learning work, organized by skill area and practical project rather than as a day-by-day journal.
+A portfolio of hands-on learning and projects, organized by technology area. Each section contains the exercises and projects completed for that part of the learning path.
 
-## Portfolio
+## Learning path
 
-### JavaScript fundamentals
+### JavaScript and TypeScript
 
-The [JavaScript exercises](./01-javascript-typescript/fundamentals/exercises/) cover task arrays and objects, loops, functions, callbacks, and array transformations such as `map`, `filter`, and `reduce`.
+Practice exercises for JavaScript fundamentals, including functions, arrays, objects, callbacks, and transformations.
+
+- [Exercises](./01-javascript-typescript/fundamentals/exercises/)
 
 ### React
 
-- [React exercises](./02-react/exercises/) preserve component, state, and effect practice snippets. These are learning drafts, not standalone production components.
-- [Task Tracker](./02-react/task-tracker/) is the runnable React + Vite project. Its project README covers features, implementation notes, and setup.
+React practice snippets and a runnable Task Tracker project.
+
+- [Exercises](./02-react/exercises/)
+- [Task Tracker](./02-react/task-tracker/) — see its README for setup and project details.
+- [React section overview](./02-react/README.md)
+
+### Angular
+
+An Angular practice app covering employee features, routing, forms, HTTP, RxJS, and signals.
+
+- [Angular Practice](./03-angular/angular-practice/) — see its README for setup, routes, and examples.
+
+### AWS
+
+AWS is the next learning area. Hands-on labs and projects will be added to [04-aws](./04-aws/README.md) as they are completed.
 
 ## Repository structure
 
 ```text
 01-javascript-typescript/
 └── fundamentals/
-    └── exercises/          # JavaScript fundamentals practice
+    └── exercises/
 02-react/
-├── exercises/              # React practice snippets
-└── task-tracker/           # Runnable React project
+├── exercises/
+└── task-tracker/
 03-angular/
-└── projects/               # Angular work as it is created
+└── angular-practice/
+04-aws/
+└── README.md
 ```
-
-The current checkout contains JavaScript practice through Day 11 and React exercises through Day 17. The Angular section is ready for upcoming work. TypeScript, AWS, system design, and testing sections can be added as those projects are completed; they are not represented as completed work here.
-
-## Tech currently represented
-
-- JavaScript
-- React
-- React Hooks (`useState`, `useEffect`, `useCallback`)
-- Vite
 
 ## Getting started
 
-See the [Task Tracker README](./02-react/task-tracker/README.md) for install, development, lint, and production build commands.
+Each runnable project has its own README with install and run instructions. Start with the [React Task Tracker](./02-react/task-tracker/README.md) or [Angular Practice](./03-angular/angular-practice/README.md).

@@ -1,0 +1,7 @@
+<div>
+    @for ( employee of activeEmployees() ; track employee.id) {
+      <app-employee-card [employee]="employee" />
+    } @empty {
+      <p>No active employees found.</p>
+    }
+</div>

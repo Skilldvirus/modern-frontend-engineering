@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
-import { EmployeeEditComponent } from './features/employees/pages/employee-edit/employee-edit';
-import { EmployeeSearchComponent } from './features/employees/pages/employee-search/employee-search.component';
-import { unsavedChangesGuard } from './core/guards/unsaved-changes-guard';
+import { adminMatchGuard } from './core/guards/admin-match-guard';
 
 export const routes: Routes = [
   {
@@ -11,12 +9,25 @@ export const routes: Routes = [
   },
   {
     path: 'employees',
-    component: EmployeeSearchComponent
+    loadChildren: () =>
+      import('./features/employees/employee.routes')
+        .then(m => m.employeeRoutes),
+    data: { preload: true }
   },
   {
-    path: 'employee/edit/:id',
-    component: EmployeeEditComponent,
-    canDeactivate: [unsavedChangesGuard]
+    path: 'dashboard',
+    canMatch: [adminMatchGuard],
+    loadComponent: () =>
+      import('./admin-dashboard/admin-dashboard.component')
+        .then(m => m.AdminDashboardComponent),
+      data: { preload: true }
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./employee-dashboard/employee-dashboard.component')
+        .then(m => m.EmployeeDashboardComponent),
+        data: { preload: false }
   },
   {
     path: '**',
