@@ -43,6 +43,14 @@ Hands-on AWS learning and implementation focused on cloud architecture, serverle
 | DynamoDB | NoSQL database |
 | AWS CLI | Cloud resource management |
 
+## Serverless API Lab
+
+The [Hello Lambda lab](./aws-foundations/lambda-basics/01-hello-lambda/README.md)
+documents a Lambda handler using the API Gateway HTTP API payload format
+version 2.0. It demonstrates creating and retrieving an employee response.
+The current implementation is a local exercise: it does not provision API
+Gateway, persist employee records, or expose a deployed endpoint.
+
 ## Engineering Practices
 
 - Least-privilege access.
